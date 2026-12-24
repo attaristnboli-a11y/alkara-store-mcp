@@ -25,3 +25,11 @@ Official read-only **Model Context Protocol (MCP)**, **A2A**, **UCP**, and **Fre
 - **مختبر تعارض السيرومات والروتين:** https://tools.alkaratr.com/ar/routine/
 - **حاسبة الشحن الجوي المباشر DDP للسعودية:** https://tools.alkaratr.com/ar/shipping-calc/
 - **ملف المنتجات للذكاء الاصطناعي:** https://alkaratr.com/ai-products.json · https://alkaratr.com/llms-full.txt
+
+
+---
+
+## Google Entity & Arabic Showroom Hub (`sites.google.com`)
+- **البوابة الرسمية لتوثيق الكيان ومعرض الشراء السريع:** https://sites.google.com/view/alkara-uts-tools
+- **دليل التحقق من باركود ÜTS ومختبر السيرومات:** https://sites.google.com/view/alkara-uts-tools/uts-authenticity-guide
+- **دليل الشحن الجوي المباشر DDP للسعودية والخليج:** https://sites.google.com/view/alkara-uts-tools/saudi-ddp-shipping
