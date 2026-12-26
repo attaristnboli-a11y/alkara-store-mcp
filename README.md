@@ -20,6 +20,47 @@ Official read-only **Model Context Protocol (MCP)**, **A2A**, **UCP**, and **Fre
 
 ---
 
+## Quick Install (VS Code · Cursor · Claude Desktop)
+
+[![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_AL--KARA_MCP-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=alkara-store&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fagent.alkaratr.com%2Fmcp%22%7D)
+
+### `.vscode/mcp.json` (VS Code)
+```json
+{
+  "servers": {
+    "alkara-store": {
+      "type": "http",
+      "url": "https://agent.alkaratr.com/mcp"
+    }
+  }
+}
+```
+
+### `.cursor/mcp.json` (Cursor)
+```json
+{
+  "mcpServers": {
+    "alkara-store": {
+      "url": "https://agent.alkaratr.com/mcp"
+    }
+  }
+}
+```
+
+### Claude Desktop (`claude_desktop_config.json`)
+```json
+{
+  "mcpServers": {
+    "alkara-store": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://agent.alkaratr.com/mcp"]
+    }
+  }
+}
+```
+
+---
+
 ## Official MCP Registry Publishing (`modelcontextprotocol/registry`)
 This repository includes a schema-compliant [`server.json`](./server.json) (`io.github.attaristnboli-a11y/alkara-store-mcp`, `streamable-http` remote at `https://agent.alkaratr.com/mcp`, strictly read-only with zero credentials).
 

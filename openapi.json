@@ -3,7 +3,7 @@
   "info": {
     "title": "AL-KARA Store Agent API & Stateless MCP",
     "version": "1.0.0",
-    "description": "Read-only product catalog, GCC shipping verification, and Model Context Protocol (MCP) server for AL-KARA (alkaratr.com)."
+    "description": "Read-only product catalog, dual-market TRY (Turkey /) vs SAR (Saudi Arabia & GCC /ar/) pricing, Turkish ÜTS authenticity & IATA air-freight verification, and Model Context Protocol (MCP) server for AL-KARA (alkaratr.com)."
   },
   "servers": [
     {
@@ -52,6 +52,7 @@
           {
             "name": "gulf",
             "in": "query",
+            "description": "When true, restricts results to IATA air-safe GCC-eligible SKUs priced in SAR (/ar/); when false or omitted, includes Turkey catalog priced in TRY (/).",
             "schema": {
               "type": "boolean"
             }
