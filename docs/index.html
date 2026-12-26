@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AL-KARA Cosmetics — Open AI &amp; ÜTS Trust Portal</title>
+  <meta name="description" content="Official AL-KARA Cosmetics technical trust portal for ÜTS-verified Turkish skincare & haircare, dual-market TRY/SAR commerce, and open AI agent discovery (MCP, llms.txt, ARD 1.0)." />
+  <link rel="canonical" href="https://attaristnboli-a11y.github.io/alkara-store-mcp/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "AL-KARA Cosmetics",
+        "legalName": "BASMA GLOBAL LOJİSTİK LİMİTED ŞİRKETİ",
+        "url": "https://alkaratr.com/",
+        "email": "info@alkaratr.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Istanbul",
+          "addressCountry": "TR"
+        },
+        "sameAs": [
+          "https://alkaratr.com/ar/",
+          "https://github.com/attaristnboli-a11y",
+          "https://github.com/attaristnboli-a11y/alkara-store-mcp"
+        ]
+      },
+      {
+        "@type": "WebAPI",
+        "name": "AL-KARA Storefront MCP Server",
+        "description": "Read-only Model Context Protocol (Streamable HTTP) server for 69+ ÜTS-verified cosmetics, dual-currency TRY/SAR pricing, and GCC DDP shipping rules.",
+        "documentation": "https://alkaratr.com/llms.txt",
+        "url": "https://agent.alkaratr.com/mcp",
+        "provider": {
+          "@type": "Organization",
+          "name": "AL-KARA Cosmetics"
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #121016;
+      --surface: #1B1722;
+      --surface-2: #241F2D;
+      --gold: #C8A265;
+      --gold-soft: rgba(200, 162, 101, 0.22);
+      --magenta: #D32571;
+      --text: #F6F2EA;
+      --muted: #BFB6C8;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at top right, rgba(211, 37, 113, 0.12), transparent 38%),
+                  radial-gradient(circle at top left, rgba(200, 162, 101, 0.12), transparent 42%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 20px 64px; }
+    header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 16px; padding-bottom: 24px; border-bottom: 1px solid var(--gold-soft);
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand-title { font-size: 1.25rem; font-weight: 700; letter-spacing: 0.04em; color: var(--gold); }
+    .brand-sub { font-size: 0.85rem; color: var(--muted); }
+    .lang-bar { display: flex; gap: 8px; }
+    .lang-btn {
+      border: 1px solid var(--gold-soft); background: var(--surface); color: var(--text);
+      padding: 8px 14px; border-radius: 999px; cursor: pointer; font-weight: 600; font-size: 0.88rem;
+      transition: all 0.2s ease;
+    }
+    .lang-btn.active { background: var(--gold); color: #121016; border-color: var(--gold); }
+    .hero {
+      margin-top: 28px; padding: 30px; border-radius: var(--radius);
+      background: linear-gradient(135deg, var(--surface), var(--surface-2));
+      border: 1px solid var(--gold-soft);
+    }
+    .badge {
+      display: inline-block; padding: 4px 12px; border-radius: 999px;
+      background: rgba(211, 37, 113, 0.18); border: 1px solid rgba(211, 37, 113, 0.45);
+      color: #FFD6E7; font-size: 0.8rem; font-weight: 600; margin-bottom: 12px;
+    }
+    h1 { margin: 0 0 12px; font-size: clamp(1.5rem, 3vw, 2.2rem); color: var(--text); }
+    .lead { margin: 0 0 22px; color: var(--muted); max-width: 72ch; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-block; padding: 11px 18px; border-radius: 10px; text-decoration: none;
+      font-weight: 600; font-size: 0.92rem;
+    }
+    .btn-primary { background: var(--magenta); color: #fff; }
+    .btn-gold { background: var(--gold); color: #121016; }
+    .btn-outline { border: 1px solid var(--gold-soft); color: var(--gold); background: transparent; }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px; margin-top: 24px;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--gold-soft);
+      border-radius: var(--radius); padding: 22px;
+    }
+    .card h2 { margin: 0 0 10px; font-size: 1.08rem; color: var(--gold); }
+    .card p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+    .endpoints { margin-top: 24px; background: var(--surface); border: 1px solid var(--gold-soft); border-radius: var(--radius); padding: 22px; }
+    .endpoints h2 { margin: 0 0 14px; font-size: 1.12rem; color: var(--gold); }
+    .ep-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 10px; }
+    .ep-item {
+      display: flex; flex-direction: column; gap: 4px; padding: 12px 14px;
+      border-radius: 12px; background: var(--bg); border: 1px solid rgba(255,255,255,0.06);
+      text-decoration: none; color: var(--text);
+    }
+    .ep-item:hover { border-color: var(--gold); }
+    .ep-label { font-size: 0.82rem; color: var(--gold); font-weight: 600; }
+    .ep-url { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.82rem; color: var(--muted); word-break: break-all; }
+    footer {
+      margin-top: 34px; padding-top: 20px; border-top: 1px solid var(--gold-soft);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+      font-size: 0.85rem; color: var(--muted);
+    }
+    [data-pane] { display: none; }
+    [data-pane].active { display: block; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+          <defs>
+            <clipPath id="ak-bag-handle"><rect x="0" y="0" width="44" height="14" /></clipPath>
+          </defs>
+          <circle cx="22" cy="22" r="21" fill="#121016" stroke="#C8A265" stroke-width="1.5" />
+          <path d="M16 14 C16 8, 28 8, 28 14" fill="none" stroke="#C8A265" stroke-width="2" clip-path="url(#ak-bag-handle)" />
+          <rect x="12" y="14" width="20" height="19" rx="3.5" fill="#1B1722" stroke="#C8A265" stroke-width="1.8" />
+          <text x="22" y="27" text-anchor="middle" fill="#C8A265" font-family="Georgia, serif" font-size="10" font-weight="700">AK</text>
+        </svg>
+        <div>
+          <div class="brand-title">AL-KARA COSMETICS</div>
+          <div class="brand-sub">BASMA GLOBAL LOJİSTİK LİMİTED ŞİRKETİ · İstanbul</div>
+        </div>
+      </div>
+      <nav class="lang-bar" aria-label="Language switcher">
+        <button class="lang-btn active" data-lang="ar" type="button">العربية</button>
+        <button class="lang-btn" data-lang="en" type="button">English</button>
+        <button class="lang-btn" data-lang="tr" type="button">Türkçe</button>
+      </nav>
+    </header>
+
+    <!-- ARABIC -->
+    <section class="active" data-pane="ar" lang="ar" dir="rtl">
+      <div class="hero">
+        <span class="badge">بوابة الموثوقية التقنية والأصالة الموثّقة · ÜTS + Open AI</span>
+        <h1>متجر AL-KARA — المرجع الموثّق لوكلاء الذكاء الاصطناعي وأصالة ÜTS</h1>
+        <p class="lead">بوابة تقنية رسمية توثّق منظومة الأصالة بباركود وزارة الصحة التركية (ÜTS)، والبنية ثنائية السوق والعملة بين تركيا (TRY) والسعودية والخليج (SAR)، ونقاط الاكتشاف المباشرة لوكلاء التسوق عبر MCP وllms.txt وARD 1.0.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://alkaratr.com/ar/">زيارة المتجر العربي (SAR)</a>
+          <a class="btn btn-gold" href="https://alkaratr.com/ar/orijinallik-ve-uts-dogrulama/">التحقق من أصالة ÜTS</a>
+          <a class="btn btn-outline" href="https://alkaratr.com/">المتجر التركي (TRY)</a>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <h2>100% أصالة موثّقة عبر نظام ÜTS</h2>
+          <p>كل منتج عناية بالبشرة والشعر في AL-KARA مسجّل بباركود وزارة الصحة التركية (Ürün Takip Sistemi) وقابل للتحقق المباشر من المصدر قبل الشحن.</p>
+        </article>
+        <article class="card">
+          <h2>بنية ثنائية السوق (TRY / SAR)</h2>
+          <p>في تركيا: تسعير بالليرة التركية TRY مع شحن Aras Kargo ودفع PayTR. في السعودية والخليج: تسعير بالريال SAR مع شحن جوي مباشر من إسطنبول عبر BASMA Global DDP وSMSA Express (29 ر.س، ومجاني فوق 299 ر.س) مع استبعاد صارم للمواد المقيدة جواً IATA.</p>
+        </article>
+        <article class="card">
+          <h2>معايير الذكاء الاصطناعي المفتوحة</h2>
+          <p>دعم مباشر لبروتوكول Model Context Protocol عبر Streamable HTTP ومعايير llms.txt وARD 1.0 لتمكين الوكلاء من قراءة الأسعار والمخزون وقواعد الشحن بدقة.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ENGLISH -->
+    <section data-pane="en" lang="en" dir="ltr">
+      <div class="hero">
+        <span class="badge">Official Technical &amp; Authenticity Portal · ÜTS + Open AI</span>
+        <h1>AL-KARA Cosmetics — Verified ÜTS Authenticity &amp; Agentic Commerce Hub</h1>
+        <p class="lead">Operated by BASMA GLOBAL LOJİSTİK LİMİTED ŞİRKETİ (Istanbul, Türkiye). This portal publishes verified endpoints for AI shopping agents, ÜTS product authenticity verification, and isolated dual-market TRY/SAR commerce.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://alkaratr.com/ar/">Arabic / GCC Store (SAR)</a>
+          <a class="btn btn-gold" href="https://alkaratr.com/orijinallik-ve-uts-dogrulama/">ÜTS Authenticity Guide</a>
+          <a class="btn btn-outline" href="https://alkaratr.com/">Turkish Store (TRY)</a>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <h2>Turkish Ministry of Health ÜTS Tracking</h2>
+          <p>Every SKU carries verifiable GTIN-13 / ÜTS registration data ensuring authentic sourcing directly from authorized Turkish brands and distributors.</p>
+        </article>
+        <article class="card">
+          <h2>Dual-Market &amp; IATA-Compliant Logistics</h2>
+          <p>Türkiye orders ship via Aras Kargo in TRY. Saudi Arabia &amp; GCC orders run in independent SAR pricing via BASMA Global DDP air freight &amp; SMSA Express (29 SAR flat, free ≥ 299 SAR) with strict IATA air-safety filtering.</p>
+        </article>
+        <article class="card">
+          <h2>Open AI Discovery Endpoints</h2>
+          <p>Live Streamable HTTP MCP server, bilingual llms.txt manifests, full catalog markdown, and ARD 1.0 discovery metadata for ChatGPT, Claude, Perplexity, and MCP clients.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- TURKISH -->
+    <section data-pane="tr" lang="tr" dir="ltr">
+      <div class="hero">
+        <span class="badge">Resmi Teknik Güven ve ÜTS Doğrulama Portalı</span>
+        <h1>AL-KARA Kozmetik — ÜTS Orijinallik ve Yapay Zekâ Keşif Merkezi</h1>
+        <p class="lead">BASMA GLOBAL LOJİSTİK LİMİTED ŞİRKETİ (İstanbul) tarafından işletilen AL-KARA için resmi ÜTS doğrulama, çift pazarlı TRY/SAR altyapısı ve açık yapay zekâ entegrasyon uç noktaları.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://alkaratr.com/">Türkçe Mağaza (TRY)</a>
+          <a class="btn btn-gold" href="https://alkaratr.com/orijinallik-ve-uts-dogrulama/">ÜTS Barkod Doğrulama</a>
+          <a class="btn btn-outline" href="https://alkaratr.com/ar/">Arapça / Körfez (SAR)</a>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <h2>T.C. Sağlık Bakanlığı ÜTS Güvencesi</h2>
+          <p>Tüm cilt ve saç bakım ürünlerimiz GTIN-13 ve ÜTS (Ürün Takip Sistemi) kayıtlarıyla doğrulanabilir orijinallik sunar.</p>
+        </article>
+        <article class="card">
+          <h2>Çift Pazar ve Güvenli Lojistik</h2>
+          <p>Türkiye içi gönderimler TRY para birimiyle Aras Kargo ve PayTR güvencesiyle; Suudi Arabistan ve Körfez gönderimleri ise IATA hava kargo kurallarına tam uyumlu olarak BASMA Global DDP &amp; SMSA Express ile SAR cinsinden yürütülür.</p>
+        </article>
+        <article class="card">
+          <h2>Açık Yapay Zekâ Standartları</h2>
+          <p>Model Context Protocol (MCP), llms.txt, llms-full.txt ve ARD 1.0 manifestoları ile yapay zekâ asistanlarına doğrulanmış ürün verisi sağlar.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="endpoints" aria-label="AI &amp; Storefront Discovery Endpoints">
+      <h2>Verified AI &amp; Storefront Endpoints</h2>
+      <div class="ep-list">
+        <a class="ep-item" href="https://agent.alkaratr.com/mcp">
+          <span class="ep-label">MCP Streamable HTTP Endpoint</span>
+          <span class="ep-url">https://agent.alkaratr.com/mcp</span>
+        </a>
+        <a class="ep-item" href="https://alkaratr.com/llms.txt">
+          <span class="ep-label">llms.txt (Primary)</span>
+          <span class="ep-url">https://alkaratr.com/llms.txt</span>
+        </a>
+        <a class="ep-item" href="https://alkaratr.com/ar/llms.txt">
+          <span class="ep-label">llms.txt (Arabic / GCC)</span>
+          <span class="ep-url">https://alkaratr.com/ar/llms.txt</span>
+        </a>
+        <a class="ep-item" href="https://alkaratr.com/llms-full.txt">
+          <span class="ep-label">llms-full.txt (Full Catalog)</span>
+          <span class="ep-url">https://alkaratr.com/llms-full.txt</span>
+        </a>
+        <a class="ep-item" href="https://alkaratr.com/ard.json">
+          <span class="ep-label">ARD 1.0 Discovery</span>
+          <span class="ep-url">https://alkaratr.com/ard.json</span>
+        </a>
+        <a class="ep-item" href="https://alkaratr.com/.well-known/ai-catalog.json">
+          <span class="ep-label">AI Catalog Manifest</span>
+          <span class="ep-url">https://alkaratr.com/.well-known/ai-catalog.json</span>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      <span>AL-KARA Cosmetics · BASMA GLOBAL LOJİSTİK LİMİTED ŞİRKETİ · info@alkaratr.com</span>
+      <span><a href="https://github.com/attaristnboli-a11y/alkara-store-mcp" style="color:var(--gold);text-decoration:none;">GitHub Repository</a></span>
+    </footer>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll('.lang-btn');
+    const panes = document.querySelectorAll('[data-pane]');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const lang = btn.getAttribute('data-lang');
+        buttons.forEach((b) => b.classList.toggle('active', b === btn));
+        panes.forEach((p) => p.classList.toggle('active', p.getAttribute('data-pane') === lang));
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      });
+    });
+  </script>
+</body>
+</html>
