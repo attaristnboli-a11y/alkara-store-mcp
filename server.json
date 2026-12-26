@@ -1,13 +1,13 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "com.alkaratr/store-mcp",
+  "name": "io.github.attaristnboli-a11y/alkara-store-mcp",
   "title": "AL-KARA Cosmetics & GCC Store MCP Server",
-  "description": "Search 64+ ÜTS-verified Turkish & Arabic cosmetics, TRY prices, and GCC shipping on alkaratr.com.",
+  "description": "Read-only MCP server for 69+ ÜTS-verified Turkish & Arabic cosmetics, dual-currency TRY/SAR catalog, and GCC DDP shipping on alkaratr.com.",
   "repository": {
     "url": "https://github.com/attaristnboli-a11y/alkara-store-mcp",
     "source": "github"
   },
-  "version": "1.0.1",
+  "version": "1.0.2",
   "websiteUrl": "https://alkaratr.com/",
   "icons": [
     {

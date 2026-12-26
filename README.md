@@ -14,8 +14,20 @@ Official read-only **Model Context Protocol (MCP)**, **A2A**, **UCP**, and **Fre
 | **ÜTS Barcode Verifier** | https://tools.alkaratr.com/ar/uts/ · https://tools.alkaratr.com/tr/uts/ | 57+ pre-rendered GTIN-13 authenticity cards & GS1 `868/869` decoder |
 | **Routine & Conflict Lab** | https://tools.alkaratr.com/ar/routine/ · https://tools.alkaratr.com/tr/routine/ | Alpha Arbutin, Azelaic Acid, Niacinamide, Retinol & Vitamin C compatibility |
 | **AI Catalog Discovery Index** | https://alkaratr.com/.well-known/ai-catalog.json | Canonical `MCP`, `A2A`, `OpenAPI 3.1`, `UCP`, and `llms.txt` discovery index |
-| **Edge MCP Endpoint** | https://agent.alkaratr.com/mcp | Stateless JSON-RPC 2.0 MCP server for catalog search & GCC air-cargo checks |
+| **LLMs.txt Standard Endpoints** | https://alkaratr.com/llms.txt · https://alkaratr.com/ar/llms.txt · https://alkaratr.com/llms-full.txt | Concise & full bilingual Markdown indexes for AI assistants |
+| **Edge MCP Endpoint** | https://agent.alkaratr.com/mcp | Stateless read-only JSON-RPC 2.0 MCP server for dual-currency (`TRY` / `SAR`) catalog search, `ÜTS` verification & GCC air-cargo checks |
 | **Trustpilot Profile** | https://www.trustpilot.com/review/alkaratr.com | Official claimed customer review profile |
+
+---
+
+## Official MCP Registry Publishing (`modelcontextprotocol/registry`)
+This repository includes a schema-compliant [`server.json`](./server.json) (`io.github.attaristnboli-a11y/alkara-store-mcp`, `streamable-http` remote at `https://agent.alkaratr.com/mcp`, strictly read-only with zero credentials).
+
+To publish or update this entry in the official [MCP Registry](https://github.com/modelcontextprotocol/registry) via GitHub OAuth:
+```bash
+mcp-publisher login github
+mcp-publisher publish
+```
 
 ---
 
